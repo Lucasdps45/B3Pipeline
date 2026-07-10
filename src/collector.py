@@ -2,6 +2,7 @@ from dotenv import load_dotenv
 import os
 import requests
 import pandas as pd
+import time
 
 load_dotenv()
 
@@ -20,8 +21,8 @@ def get_brapi_b3_data(tickers = TICKERS):
     for ticker in tickers:
         url = f'https://brapi.dev/api/quote/{ticker}?token={api_key}'
         response = requests.get(url)
+        time.sleep(0.5)
         data = response.json()['results']
-
         df = pd.DataFrame(data)[['symbol', 'regularMarketPrice', 'regularMarketChangePercent',
         'regularMarketVolume']]
         df.columns = ['ticker','preco', 'variacao_pct', 'volume']

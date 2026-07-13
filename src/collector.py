@@ -22,9 +22,17 @@ def get_brapi_b3_data(tickers = TICKERS):
         url = f'https://brapi.dev/api/quote/{ticker}?token={api_key}'
         response = requests.get(url)
         time.sleep(0.5)
+        
+        if response.status_code != 200:
+            print(f'Erro ao buscar os dados de {ticker}, HTTP: {response.status_code}')
+            continue
+       
         data = response.json()['results']
         df = pd.DataFrame(data)[['symbol', 'regularMarketPrice', 'regularMarketChangePercent',
         'regularMarketVolume']]
         df.columns = ['ticker','preco', 'variacao_pct', 'volume']
         dfs.append(df)
+        
+    if not dfs:
+        raise ValueError("Nenhum dado coletado. Verifique o token ou a API.")
     return pd.concat(dfs)

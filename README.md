@@ -8,6 +8,7 @@
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16.0-blue)](https://www.postgresql.org/)
 [![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-✔-green)](https://github.com/features/actions)
 [![Status](https://img.shields.io/badge/Status-Live%20Demo-success)](https://b3pipeline.streamlit.app/)
+[![Tests](https://github.com/Lucasdps45/B3Pipeline/actions/workflows/tests.yml/badge.svg)](https://github.com/Lucasdps45/B3Pipeline/actions/workflows/tests.yml)
 
 **Choose your language / Escolha seu idioma:**
 - [English](#-english-version) 🇺🇸
@@ -100,7 +101,7 @@ pip install -r requirements.txt
 Create a `.env` file at the root of the project:
 ```env
 BRAPI_TOKEN=your_brapi_token
-DATABASE_URL=your_postgres_neon_connection_string
+B3_DATABASE_URL=your_postgres_neon_connection_string
 EMAIL=your_sender_email@gmail.com
 PASS=your_gmail_app_password
 EMAIL_TO=your_recipient_email@gmail.com
@@ -137,7 +138,7 @@ The pipeline runs automatically **3 times per day** on weekdays via GitHub Actio
 | Close | 18:00 |
 
 To set up automation in your own repository, add the following secrets in **Settings → Secrets → Actions**:
-`BRAPI_TOKEN`, `DATABASE_URL`, `EMAIL`, `PASS`, `EMAIL_TO`
+`BRAPI_TOKEN`, `B3_DATABASE_URL`, `EMAIL`, `PASS`, `EMAIL_TO`
 
 ### 🔮 Next Steps
 
@@ -246,7 +247,7 @@ pip install -r requirements.txt
 Crie um arquivo `.env` na raiz do projeto:
 ```env
 BRAPI_TOKEN=seu_token_brapi
-DATABASE_URL=sua_url_postgres_neon
+B3_DATABASE_URL=sua_url_postgres_neon
 EMAIL=seu_email_remetente@gmail.com
 PASS=sua_senha_de_app_gmail
 EMAIL_TO=seu_email_destinatario@gmail.com
@@ -283,7 +284,7 @@ O pipeline roda automaticamente **3 vezes por dia** nos dias úteis via GitHub A
 | Fechamento | 18:00 |
 
 Para configurar a automação no seu repositório, adicione os seguintes secrets em **Settings → Secrets → Actions**:
-`BRAPI_TOKEN`, `DATABASE_URL`, `EMAIL`, `PASS`, `EMAIL_TO`
+`BRAPI_TOKEN`, `B3_DATABASE_URL`, `EMAIL`, `PASS`, `EMAIL_TO`
 
 ### 🔮 Próximos Passos
 

@@ -5,8 +5,10 @@ from src.transformer import transform_data
 
 def test_get_brapi_b3_data(monkeypatch):
 
-    def fake_response(url):
+    def fake_response(url, **kwargs):
         class FakeResponse:
+            status_code = 200
+
             def json(self):
                 return {
                     'results':[
@@ -93,6 +95,9 @@ def test_send_alert(create_df_with_variation, monkeypatch):
                 called.append(True)
         return FakeSMTP()
     
+    monkeypatch.setenv('EMAIL', 'sender@example.com')
+    monkeypatch.setenv('PASS', 'app-password')
+    monkeypatch.setenv('EMAIL_TO', 'recipient@example.com')
     monkeypatch.setattr(smtplib, 'SMTP_SSL', fake_sender)
     df = create_df_with_variation
     result = src.alerter.send_alert(df)
